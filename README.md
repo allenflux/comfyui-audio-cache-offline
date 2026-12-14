@@ -1,25 +1,20 @@
-# audio cache
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Audio Cache · 缓存远程配音并读取音频时长"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 从本地绝对路径或远程地址读取音频，同时返回音频数据与时长。远程素材会在本地缓存，反复调试同一段配音时可以复用已下载的文件。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["填写远程音频地址"] --> B["设置文件名前缀"] --> C["下载并缓存素材"] --> D["读取音频与时长"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![填写远程音频地址 → 设置文件名前缀 → 下载并缓存素材 → 读取音频与时长](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-audio-cache-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-audio-cache-offline@1.0.4 --mode local --no-deps --ex
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -43,15 +38,7 @@ comfy node install comfyui-audio-cache-offline@1.0.4 --mode local --no-deps --ex
 
 工作流标识 `LoadAudioFromURLCached_ZHO`　·　菜单 `MediaLoaders`
 
-```mermaid
-flowchart LR
-    N["Load Audio From URL (Cached)"]
-    A["filename_prefix · STRING<br/>force_format · STRING<br/>url · STRING"] -->|必填| N
-    N -->|输出| Z["audio · AUDIO<br/>duration · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Audio From URL (Cached) · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -60,6 +47,10 @@ flowchart LR
 | 必填 | `url` | `STRING` | 文本 |
 | 输出 1 | `audio` | `AUDIO` | 音频 |
 | 输出 2 | `duration` | `FLOAT` | 浮点数 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
